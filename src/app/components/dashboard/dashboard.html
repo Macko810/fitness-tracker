@@ -1,0 +1,69 @@
+<div class="dashboard-container">
+  <h2>Dashboard</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🏋️</div>
+      <div class="stat-content">
+        <p class="stat-label">Total Workouts</p>
+        <p class="stat-value">{{ stats.totalWorkouts }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-content">
+        <p class="stat-label">Total Duration</p>
+        <p class="stat-value">{{ stats.totalDuration }} min</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-content">
+        <p class="stat-label">Total Calories</p>
+        <p class="stat-value">{{ stats.totalCalories }} cal</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div class="stat-content">
+        <p class="stat-label">This Week</p>
+        <p class="stat-value">{{ stats.thisWeek }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-container">
+    <div class="chart-card">
+      <h3>Weekly Duration (Minutes)</h3>
+      <canvas baseChart
+        [type]="'line'"
+        [data]="{ labels: chartLabels, datasets: [{ label: 'Duration (min)', data: chartDataDuration, borderColor: '#667eea', backgroundColor: 'rgba(102, 126, 234, 0.1)' }] }"
+        [options]="chartOptions">
+      </canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Workout Type Distribution</h3>
+      <canvas baseChart
+        [type]="'doughnut'"
+        [data]="{ labels: doughnutChartLabels, datasets: [{ data: doughnutChartData, backgroundColor: ['#667eea', '#764ba2', '#f093fb', '#4facfe'] }] }"
+        [options]="chartOptions">
+      </canvas>
+    </div>
+  </div>
+
+  <div class="recent-workouts">
+    <h3>Recent Workouts</h3>
+    <div *ngIf="workouts.length === 0" class="empty-state">
+      <p>No workouts yet. Start logging to see your progress!</p>
+    </div>
+    <div *ngFor="let workout of workouts.slice(-5).reverse()" class="workout-item">
+      <div class="workout-type-badge" [attr.data-type]="workout.type">{{ workout.type }}</div>
+      <div class="workout-info">
+        <p class="workout-name">{{ workout.name }}</p>
+        <p class="workout-meta">{{ workout.date | date: 'short' }} • {{ workout.duration }} min</p>
+      </div>
+      <div class="workout-calories" *ngIf="workout.calories">{{ workout.calories }} cal</div>
+    </div>
+  </div>
+</div>

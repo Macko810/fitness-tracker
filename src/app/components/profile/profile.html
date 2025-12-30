@@ -1,0 +1,113 @@
+<div class="profile-container">
+  <h2>Profile</h2>
+
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="avatar">👤</div>
+      <div class="header-content">
+        <h3>{{ user.name || 'User Profile' }}</h3>
+        <p>{{ user.email }}</p>
+      </div>
+      <button class="btn btn-secondary" (click)="toggleEdit()">
+        {{ isEditing ? '✕ Cancel' : '✏️ Edit' }}
+      </button>
+    </div>
+
+    <div *ngIf="saveSuccess" class="success-message">
+      ✅ Profile updated successfully!
+    </div>
+
+    <div class="profile-content">
+      <div *ngIf="!isEditing" class="profile-view">
+        <div class="info-section">
+          <h4>Personal Information</h4>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">Name</span>
+              <span class="value">{{ user.name || 'Not set' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Email</span>
+              <span class="value">{{ user.email }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Age</span>
+              <span class="value">{{ user.age || 'Not set' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Weight</span>
+              <span class="value">{{ user.weight ? user.weight + (user.units === 'metric' ? 'kg' : 'lbs') : 'Not set' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">Height</span>
+              <span class="value">{{ user.height ? user.height + (user.units === 'metric' ? 'cm' : 'in') : 'Not set' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Settings</h4>
+          <div class="setting-item">
+            <span class="label">Measurement Units</span>
+            <span class="value">{{ user.units === 'metric' ? 'Metric (kg, cm)' : 'Imperial (lbs, in)' }}</span>
+          </div>
+          <div class="setting-item">
+            <span class="label">Theme</span>
+            <span class="value">{{ user.theme | titlecase }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="isEditing" class="profile-form">
+        <div class="form-section">
+          <h4>Personal Information</h4>
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" [(ngModel)]="user.name" placeholder="Your name">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" [(ngModel)]="user.age" min="1" max="150">
+            </div>
+            <div class="form-group">
+              <label>Weight ({{ user.units === 'metric' ? 'kg' : 'lbs' }})</label>
+              <input type="number" [(ngModel)]="user.weight" step="0.1" min="1">
+            </div>
+            <div class="form-group">
+              <label>Height ({{ user.units === 'metric' ? 'cm' : 'in' }})</label>
+              <input type="number" [(ngModel)]="user.height" step="0.1" min="1">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h4>Settings</h4>
+          <div class="form-group">
+            <label>Measurement Units</label>
+            <select [(ngModel)]="user.units">
+              <option value="metric">Metric (kg, cm)</option>
+              <option value="imperial">Imperial (lbs, in)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Theme</label>
+            <select [(ngModel)]="user.theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" (click)="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+
+    <div class="danger-zone">
+      <h4>Danger Zone</h4>
+      <button class="btn btn-danger" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</div>

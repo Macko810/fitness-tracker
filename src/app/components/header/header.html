@@ -1,0 +1,13 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <h1>💪 FitLog</h1>
+    </div>
+    <nav class="nav-menu">
+      <a *ngFor="let item of navItems" [routerLink]="item.route" routerLinkActive="active" class="nav-link">
+        {{ item.label }}
+      </a>
+    </nav>
+    <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+  </div>
+</header>

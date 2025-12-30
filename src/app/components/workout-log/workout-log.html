@@ -1,0 +1,71 @@
+<div class="workout-log-container">
+  <div class="header-section">
+    <h2>Workout Log</h2>
+    <a href="/workouts/new" class="btn btn-primary">+ Log Workout</a>
+  </div>
+
+  <div class="filters">
+    <input 
+      type="text" 
+      placeholder="Search workouts..." 
+      [(ngModel)]="searchText"
+      (input)="onSearchChange()"
+      class="search-input">
+    
+    <select [(ngModel)]="filterType" (change)="onFilterChange()" class="filter-select">
+      <option value="">All Types</option>
+      <option *ngFor="let type of workoutTypes" [value]="type">{{ type | titlecase }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="filteredWorkouts.length === 0" class="empty-state">
+    <p>No workouts found. Start logging your fitness journey!</p>
+  </div>
+
+  <div class="workouts-list">
+    <div *ngFor="let workout of filteredWorkouts" class="workout-card">
+      <div class="workout-header">
+        <h3>{{ workout.name }}</h3>
+        <div class="workout-type-badge" [attr.data-type]="workout.type">{{ workout.type }}</div>
+      </div>
+      
+      <div class="workout-details">
+        <div class="detail-item">
+          <span class="label">Date:</span>
+          <span class="value">{{ workout.date | date: 'medium' }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Duration:</span>
+          <span class="value">{{ workout.duration }} minutes</span>
+        </div>
+        <div class="detail-item" *ngIf="workout.calories">
+          <span class="label">Calories:</span>
+          <span class="value">{{ workout.calories }} kcal</span>
+        </div>
+        <div class="detail-item" *ngIf="workout.notes">
+          <span class="label">Notes:</span>
+          <span class="value">{{ workout.notes }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="workout.exercises && workout.exercises.length > 0" class="exercises">
+        <h4>Exercises</h4>
+        <ul>
+          <li *ngFor="let exercise of workout.exercises">
+            {{ exercise.name }} - {{ exercise.sets }}x{{ exercise.reps }}
+            <span *ngIf="exercise.weight">@ {{ exercise.weight }}kg</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="workout-actions">
+        <a [routerLink]="['/workouts', workout.id, 'edit']" class="btn btn-secondary">Edit</a>
+        <button (click)="deleteWorkout(workout.id!)" class="btn btn-danger">Delete</button>
+      </div>
+
+      <div *ngIf="!workout.synced" class="sync-status">
+        ⚠️ Not synced (offline)
+      </div>
+    </div>
+  </div>
+</div>
