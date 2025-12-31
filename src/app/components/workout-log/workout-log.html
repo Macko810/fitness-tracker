@@ -32,7 +32,7 @@
       <div class="workout-details">
         <div class="detail-item">
           <span class="label">Date:</span>
-          <span class="value">{{ workout.date | date: 'medium' }}</span>
+          <span class="value">{{ workout.date | date: 'short' }}<span *ngIf="workout.time"> at {{ workout.time }}</span></span>
         </div>
         <div class="detail-item">
           <span class="label">Duration:</span>

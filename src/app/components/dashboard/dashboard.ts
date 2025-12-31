@@ -1,9 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BaseChartDirective } from 'ng2-charts';
-import { ChartOptions } from 'chart.js';
+import { Chart, ChartOptions, registerables } from 'chart.js';
 import { WorkoutService } from '../../services/workout';
 import { Workout } from '../../models/workout.model';
+
+// Register Chart.js components
+Chart.register(...registerables);
 
 @Component({
   selector: 'app-dashboard',
@@ -91,5 +94,19 @@ export class DashboardComponent implements OnInit {
       days.push(date);
     }
     return days;
+  }
+
+  getWorkoutCalories(workout: any): number {
+    // If calories are already set, use them
+    if (workout.calories) {
+      return workout.calories;
+    }
+    // Otherwise, calculate from exercises
+    if (workout.exercises && Array.isArray(workout.exercises)) {
+      return workout.exercises.reduce((total: number, exercise: any) => {
+        return total + (exercise.calories || 0);
+      }, 0);
+    }
+    return 0;
   }
 }

@@ -277,8 +277,6 @@ This project is for educational purposes as part of a frontend development class
 ## 👨‍💻 Author
 
 **Project**: FitLog - Fitness Tracker  
-**Course**: Frontend Development  
-**Deadline**: December 28, 2025  
 **Technologies**: Angular 21, TypeScript, Chart.js, NgRx, RxJS
 
 ---
@@ -301,5 +299,4 @@ This project is for educational purposes as part of a frontend development class
 
 ---
 
-**Status**: ✅ Production Ready  
-**Last Updated**: December 30, 2025
+

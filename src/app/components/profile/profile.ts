@@ -36,18 +36,42 @@ export class ProfileComponent implements OnInit {
   }
 
   saveProfile(): void {
-    this.authService.updateProfile(this.user);
-    this.isEditing = false;
-    this.saveSuccess = true;
-    setTimeout(() => {
-      this.saveSuccess = false;
-    }, 3000);
+    this.authService.updateProfile(this.user)
+      .then(() => {
+        this.isEditing = false;
+        this.saveSuccess = true;
+        
+        // Apply theme immediately
+        if (this.user.theme === 'dark') {
+          document.body.classList.add('dark-theme');
+        } else {
+          document.body.classList.remove('dark-theme');
+        }
+        
+        setTimeout(() => {
+          this.saveSuccess = false;
+        }, 3000);
+      })
+      .catch(err => {
+        console.error('Error saving profile:', err);
+        const message = err.message || 'Failed to save profile';
+        alert(message);
+      });
   }
 
   logout(): void {
     if (confirm('Are you sure you want to logout?')) {
-      this.authService.logout();
-      window.location.href = '/';
+      this.authService.logout()
+        .then(() => {
+          window.location.href = '/';
+        })
+        .catch(err => {
+          console.error('Error logging out:', err);
+          const message = err.message || 'Failed to logout';
+          alert(message);
+          // Force logout anyway
+          window.location.href = '/';
+        });
     }
   }
 }

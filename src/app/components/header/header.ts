@@ -14,6 +14,7 @@ export class HeaderComponent {
     { label: 'Dashboard', route: '/dashboard' },
     { label: 'Workouts', route: '/workouts' },
     { label: 'Goals', route: '/goals' },
+    { label: 'Suggestions', route: '/suggestions' },
     { label: 'Profile', route: '/profile' }
   ];
 

@@ -160,6 +160,33 @@ canvas {
   margin: 0.25rem 0 0 0;
 }
 
+.exercise-count {
+  color: #667eea;
+  font-weight: 500;
+}
+
+.exercise-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.exercise-tag {
+  background: #e8f4fd;
+  color: #1976d2;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.sets-reps-badge {
+  font-weight: 600;
+  margin-left: 0.25rem;
+  opacity: 0.8;
+}
+
 .workout-calories {
   font-weight: 600;
   color: #ff7043;

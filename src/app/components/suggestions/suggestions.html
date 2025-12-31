@@ -1,0 +1,233 @@
+<div class="suggestions-container">
+  <!-- Header -->
+  <div class="suggestions-header">
+    <h1>💡 Exercise Suggestions</h1>
+    <p>Discover new exercises tailored to your needs</p>
+  </div>
+
+  <!-- Random Suggestion Widget -->
+  <div class="random-suggestion-card" *ngIf="randomSuggestion">
+    <div class="suggestion-label">💎 Try This Today</div>
+    <div class="suggestion-content">
+      <h3>{{ randomSuggestion.name }}</h3>
+      <p class="description">{{ randomSuggestion.description }}</p>
+      <div class="suggestion-info">
+        <span class="badge" [ngClass]="getDifficultyClass(randomSuggestion.difficulty)">
+          {{ randomSuggestion.difficulty }}
+        </span>
+        <span class="category-badge">{{ getCategoryIcon(randomSuggestion.category) }} {{ randomSuggestion.category }}</span>
+        <span class="duration" *ngIf="randomSuggestion.duration">
+          ⏱️ {{ randomSuggestion.duration }} min
+        </span>
+      </div>
+      <button class="suggest-btn" (click)="getRandomSuggestion()">Get Another Suggestion</button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-section">
+    <h3>🔍 Filter Suggestions</h3>
+    <div class="filters">
+      <!-- Category Filter -->
+      <div class="filter-group">
+        <label for="category-filter">Category</label>
+        <select id="category-filter" [(ngModel)]="filterCategory" (change)="onFilterChange()">
+          <option value="">All Categories</option>
+          <option *ngFor="let cat of categories" [value]="cat">
+            {{ getCategoryIcon(cat) }} {{ cat | titlecase }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Difficulty Filter -->
+      <div class="filter-group">
+        <label for="difficulty-filter">Difficulty</label>
+        <select id="difficulty-filter" [(ngModel)]="filterDifficulty" (change)="onFilterChange()">
+          <option value="">All Levels</option>
+          <option *ngFor="let diff of difficulties" [value]="diff">
+            {{ diff | titlecase }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Search -->
+      <div class="filter-group">
+        <label for="search-filter">Search</label>
+        <input 
+          id="search-filter" 
+          type="text" 
+          [(ngModel)]="searchQuery" 
+          (input)="onSearchChange()"
+          placeholder="Search exercises..."
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Count -->
+  <div class="results-count">
+    Showing {{ filteredSuggestions.length }} exercise{{ filteredSuggestions.length !== 1 ? 's' : '' }}
+  </div>
+
+  <!-- Suggestions Grid -->
+  <div class="suggestions-grid">
+    <div 
+      *ngFor="let suggestion of filteredSuggestions" 
+      [id]="'exercise-' + suggestion.id"
+      class="suggestion-card"
+      [class.selected]="selectedSuggestion?.id === suggestion.id"
+      [class.highlighted]="highlightedExerciseId === suggestion.id"
+      (click)="selectSuggestion(suggestion)"
+    >
+      <!-- Card Header -->
+      <div class="card-header">
+        <h3>{{ suggestion.name }}</h3>
+        <span class="category-icon">{{ getCategoryIcon(suggestion.category) }}</span>
+      </div>
+
+      <!-- Card Body -->
+      <p class="description">{{ suggestion.description }}</p>
+
+      <!-- Card Meta Info -->
+      <div class="card-meta">
+        <span class="badge" [ngClass]="getDifficultyClass(suggestion.difficulty)">
+          {{ suggestion.difficulty }}
+        </span>
+        <span *ngIf="suggestion.duration" class="meta-item">
+          ⏱️ {{ suggestion.duration }} min
+        </span>
+        <span *ngIf="suggestion.caloriesBurned" class="meta-item">
+          🔥 ~{{ suggestion.caloriesBurned }} cal
+        </span>
+      </div>
+
+      <!-- Target Muscles -->
+      <div class="target-muscles" *ngIf="suggestion.targetMuscles && suggestion.targetMuscles.length > 0">
+        <div class="muscles-label">Target Muscles:</div>
+        <div class="muscle-tags">
+          <span *ngFor="let muscle of suggestion.targetMuscles" class="muscle-tag">
+            {{ muscle }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Sets and Reps (for strength exercises) -->
+      <div class="sets-reps" *ngIf="suggestion.sets && suggestion.reps">
+        <div class="info-row">
+          <span>Sets: {{ suggestion.sets }}</span>
+          <span>Reps: {{ suggestion.reps }}</span>
+        </div>
+      </div>
+
+      <!-- Equipment -->
+      <div class="equipment" *ngIf="suggestion.equipment && suggestion.equipment.length > 0">
+        <div class="equipment-label">Equipment:</div>
+        <div class="equipment-tags">
+          <span *ngFor="let item of suggestion.equipment" class="equipment-tag">
+            {{ item }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Add to Workout Panel Button -->
+      <button class="add-to-panel-btn" (click)="addToWorkoutPanel(suggestion); $event.stopPropagation()">
+        ➕ Add to Workout
+      </button>
+
+      <!-- Expandable Details -->
+      <div class="card-details" *ngIf="selectedSuggestion?.id === suggestion.id">
+        <!-- Instructions -->
+        <div class="details-section" *ngIf="suggestion.instructions && suggestion.instructions.length > 0">
+          <h4>📋 How to Perform</h4>
+          <ol class="instructions-list">
+            <li *ngFor="let instruction of suggestion.instructions">
+              {{ instruction }}
+            </li>
+          </ol>
+        </div>
+
+        <!-- Tips -->
+        <div class="details-section" *ngIf="suggestion.tips && suggestion.tips.length > 0">
+          <h4>💡 Tips</h4>
+          <ul class="tips-list">
+            <li *ngFor="let tip of suggestion.tips">
+              {{ tip }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- View More Indicator -->
+      <div class="view-more" *ngIf="selectedSuggestion?.id !== suggestion.id">
+        Click to see more details
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="filteredSuggestions.length === 0">
+    <p>No suggestions match your filters.</p>
+    <button class="reset-btn" (click)="filterCategory = ''; filterDifficulty = ''; searchQuery = ''; onFilterChange()">
+      Reset Filters
+    </button>
+  </div>
+</div>
+
+<!-- Workout Panel (Floating/Fixed) -->
+<div class="workout-panel-wrapper" *ngIf="workoutPanel.length > 0 || showWorkoutPanel">
+  <div class="workout-panel">
+    <div class="panel-header">
+      <h3>🏋️ Your Workout Panel</h3>
+      <button class="close-panel-btn" (click)="showWorkoutPanel = false" *ngIf="workoutPanel.length === 0">✕</button>
+    </div>
+
+    <div class="panel-content" *ngIf="workoutPanel.length > 0">
+      <div class="panel-exercises">
+        <div *ngFor="let exercise of workoutPanel; let i = index" class="panel-exercise-item">
+          <div class="exercise-details">
+            <div class="exercise-name">{{ exercise.name }}</div>
+            <div class="exercise-meta">
+              <span class="sets-reps" *ngIf="exercise.sets && exercise.reps">
+                {{ exercise.sets }}×{{ exercise.reps }}
+              </span>
+              <span class="weight" *ngIf="exercise.weight && exercise.weight > 0">
+                {{ exercise.weight }}kg
+              </span>
+              <span class="duration" *ngIf="exercise.duration">
+                {{ exercise.duration }} min
+              </span>
+              <span class="calories" *ngIf="exercise.calories">
+                🔥 {{ exercise.calories }} cal
+              </span>
+            </div>
+          </div>
+          <button class="remove-btn" (click)="removeFromPanel(i)" title="Remove exercise">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-counter">
+        {{ workoutPanel.length }} exercise{{ workoutPanel.length !== 1 ? 's' : '' }} selected
+        <div class="workout-totals">
+          <span class="total-duration">⏱️ {{ getTotalDuration() }} min</span>
+          <span class="total-calories">🔥 {{ getTotalCalories() }} cal</span>
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn-use-workout" (click)="useInWorkout()">
+          ✓ Use in New Workout
+        </button>
+        <button class="btn-clear-panel" (click)="clearPanel()">
+          Clear Panel
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-empty" *ngIf="workoutPanel.length === 0">
+      <p>No exercises added yet.</p>
+      <p class="hint">Click "Add to Workout" on any exercise card to get started!</p>
+    </div>
+  </div>
+</div>

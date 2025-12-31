@@ -1,6 +1,7 @@
 export interface Workout {
   id?: string;
   date: Date;
+  time?: string; // Time in HH:mm format
   type: 'cardio' | 'strength' | 'flexibility' | 'sports';
   name: string;
   duration: number; // in minutes

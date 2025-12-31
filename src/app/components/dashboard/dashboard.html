@@ -57,13 +57,23 @@
     <div *ngIf="workouts.length === 0" class="empty-state">
       <p>No workouts yet. Start logging to see your progress!</p>
     </div>
-    <div *ngFor="let workout of workouts.slice(-5).reverse()" class="workout-item">
+    <div *ngFor="let workout of workouts.slice(0, 10)" class="workout-item">
       <div class="workout-type-badge" [attr.data-type]="workout.type">{{ workout.type }}</div>
       <div class="workout-info">
         <p class="workout-name">{{ workout.name }}</p>
-        <p class="workout-meta">{{ workout.date | date: 'short' }} • {{ workout.duration }} min</p>
+        <p class="workout-meta">
+          {{ workout.date | date: 'short' }}<span *ngIf="workout.time"> {{ workout.time }}</span> • {{ workout.duration }} min
+          <span *ngIf="workout.exercises && workout.exercises.length > 0" class="exercise-count">
+            • {{ workout.exercises.length }} exercise{{ workout.exercises.length !== 1 ? 's' : '' }}
+          </span>
+        </p>
+        <div *ngIf="workout.exercises && workout.exercises.length > 0" class="exercise-list">
+          <span *ngFor="let ex of workout.exercises" class="exercise-tag">
+            {{ ex.name }}<span *ngIf="ex.sets && ex.reps" class="sets-reps-badge"> {{ ex.sets }}×{{ ex.reps }}</span>
+          </span>
+        </div>
       </div>
-      <div class="workout-calories" *ngIf="workout.calories">{{ workout.calories }} cal</div>
+      <div class="workout-calories" *ngIf="getWorkoutCalories(workout) > 0">{{ getWorkoutCalories(workout) }} cal</div>
     </div>
   </div>
 </div>

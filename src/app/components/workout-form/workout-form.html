@@ -3,20 +3,20 @@
 
   <form (ngSubmit)="saveWorkout()" class="form">
     <div class="form-group">
-      <label for="name">Workout Name *</label>
+      <label for="name">Workout Name <span class="optional">(optional - auto-generated if empty)</span></label>
       <input 
         id="name"
         type="text" 
         [(ngModel)]="workout.name"
         name="name"
-        placeholder="e.g., Morning Run, Chest Day"
-        required>
+        placeholder="e.g., Morning Run, Chest Day (will auto-generate if empty)"
+      >
     </div>
 
     <div class="form-row">
       <div class="form-group">
         <label for="type">Type *</label>
-        <select id="type" [(ngModel)]="workout.type" name="type" required>
+        <select id="type" [(ngModel)]="workout.type" name="type" (change)="onWorkoutTypeChange()" required>
           <option *ngFor="let type of workoutTypes" [value]="type">{{ type | titlecase }}</option>
         </select>
       </div>
@@ -32,14 +32,25 @@
       </div>
 
       <div class="form-group">
-        <label for="duration">Duration (minutes) *</label>
+        <label for="time">Time</label>
+        <input 
+          id="time"
+          type="time" 
+          [(ngModel)]="workout.time"
+          name="time"
+          placeholder="HH:mm">
+      </div>
+
+      <div class="form-group">
+        <label for="duration">Duration (minutes) <span class="optional">(optional - auto-calculated)</span></label>
         <input 
           id="duration"
           type="number" 
           [(ngModel)]="workout.duration"
           name="duration"
-          min="1"
-          required>
+          min="0"
+          placeholder="Auto-calculated based on exercises"
+        >
       </div>
     </div>
 
@@ -68,14 +79,65 @@
     <div class="exercises-section">
       <h3>Exercises</h3>
 
+      <!-- Exercise Suggestions -->
+      <div class="suggestions-widget" *ngIf="suggestedExercises.length > 0">
+        <button type="button" (click)="showSuggestions = !showSuggestions" class="btn-suggestions">
+          💡 {{ showSuggestions ? 'Hide' : 'Show' }} Exercise Suggestions
+        </button>
+        
+        <div *ngIf="showSuggestions" class="suggestions-dropdown">
+          <div class="suggestions-header">
+            <div class="suggestions-title">💪 Random exercise suggestions</div>
+            <div class="suggestions-subtitle">Click to view details or view all exercises</div>
+          </div>
+          <div class="suggested-exercises">
+            <div 
+              *ngFor="let exercise of suggestedExercises"
+              (click)="goToSuggestionPage(exercise.id)"
+              class="suggested-exercise-card"
+            >
+              <div class="card-top">
+                <div class="exercise-name">{{ exercise.name }}</div>
+                <span class="category-badge">{{ exercise.category }}</span>
+              </div>
+              <div class="exercise-stats">
+                <div class="stat-item" *ngIf="exercise.duration">
+                  <span class="stat-icon">⏱️</span>
+                  <span class="stat-value">{{ exercise.duration }} min</span>
+                </div>
+                <div class="stat-item" *ngIf="exercise.caloriesBurned">
+                  <span class="stat-icon">🔥</span>
+                  <span class="stat-value">{{ exercise.caloriesBurned }} cal</span>
+                </div>
+              </div>
+              <div class="exercise-meta">
+                <span *ngIf="exercise.sets" class="meta-badge">{{ exercise.sets }}×{{ exercise.reps }}</span>
+                <span *ngIf="exercise.difficulty" [class]="'difficulty-' + exercise.difficulty">{{ exercise.difficulty }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="add-exercise">
         <div class="form-row">
           <div class="form-group">
             <input 
               type="text" 
               [(ngModel)]="newExercise.name"
+              (ngModelChange)="onExerciseNameChange()"
               name="exerciseName"
-              placeholder="Exercise name">
+              placeholder="Exercise name"
+              list="exercise-suggestions"
+              autocomplete="off">
+            <datalist id="exercise-suggestions">
+              <option *ngFor="let exercise of allExercisesList" [value]="exercise.name">
+                {{ exercise.category }} - {{ exercise.difficulty }}
+              </option>
+            </datalist>
+            <div *ngIf="estimatedCalories > 0" class="calorie-hint">
+              🔥 ~{{ estimatedCalories }} cal
+            </div>
           </div>
           <div class="form-group">
             <input 

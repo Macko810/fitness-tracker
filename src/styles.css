@@ -17,6 +17,21 @@
   --border-color: #ddd;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #ffffff;
+}
+
+/* Dark Theme */
+body.dark-theme {
+  --text-color: #e0e0e0;
+  --text-light: #b0b0b0;
+  --border-color: #444;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --light-color: #2d2d2d;
+  --dark-color: #e0e0e0;
 }
 
 html, body {
@@ -26,8 +41,9 @@ html, body {
   font-size: 16px;
   line-height: 1.5;
   color: var(--text-color);
-  background-color: #f0f2f5;
+  background-color: var(--bg-primary);
   height: 100%;
+  transition: var(--bg-primary)und-color 0.3s ease, color 0.3s ease;
 }
 
 app-root {
@@ -178,4 +194,39 @@ input, select, textarea {
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+
+/* Dark Theme Component Styles */
+body.dark-theme .card,
+body.dark-theme .workout-card,
+body.dark-theme .stat-card,
+body.dark-theme .goal-card {
+  background: var(--bg-secondary);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+body.dark-theme input,
+body.dark-theme select,
+body.dark-theme textarea {
+  background: var(--bg-secondary);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+  color: var(--text-light);
+}
+
+body.dark-theme ::-webkit-scrollbar-track {
+  background: #2d2d2d;
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+body.dark-theme ::-webkit-scrollbar-thumb:hover {
+  background: #777;
 }

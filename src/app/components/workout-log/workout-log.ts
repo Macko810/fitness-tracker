@@ -41,7 +41,15 @@ export class WorkoutLogComponent implements OnInit {
 
   deleteWorkout(id: string): void {
     if (confirm('Are you sure you want to delete this workout?')) {
-      this.workoutService.deleteWorkout(id);
+      this.workoutService.deleteWorkout(id)
+        .then(() => {
+          console.log('Workout deleted successfully');
+        })
+        .catch(err => {
+          console.error('Error deleting workout:', err);
+          const message = err.message || 'Failed to delete workout';
+          alert(message);
+        });
     }
   }
 
