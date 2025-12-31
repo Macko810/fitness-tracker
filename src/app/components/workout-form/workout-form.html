@@ -93,7 +93,7 @@
           <div class="suggested-exercises">
             <div 
               *ngFor="let exercise of suggestedExercises"
-              (click)="goToSuggestionPage(exercise.id)"
+              (click)="exercise.id && goToSuggestionPage(exercise.id)"
               class="suggested-exercise-card"
             >
               <div class="card-top">
